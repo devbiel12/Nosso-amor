@@ -1,0 +1,135 @@
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#03005b,#04006e);
+    text-align: center;
+    margin:0;
+    padding:0;
+}
+
+.varais{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:0;
+    opacity:0.55; /* deixa mais escuro */
+}
+
+.varal{
+    position:absolute;
+    width:100%;
+    font-size:30px;
+    letter-spacing:40px;
+    white-space:nowrap;
+    animation:balanco 5s ease-in-out infinite;
+}
+
+.varal::before{
+    content:"🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤 🖤";
+}
+
+/* espalha os varais pela tela */
+.varal:nth-child(1){ top:5%; }
+.varal:nth-child(2){ top:15%; }
+.varal:nth-child(3){ top:25%; }
+.varal:nth-child(4){ top:35%; }
+.varal:nth-child(5){ top:55%; }
+.varal:nth-child(6){ top:65%; }
+.varal:nth-child(7){ top:75%; }
+.varal:nth-child(8){ top:85%; }
+
+@keyframes balanco{
+    0%{ transform:rotate(-1deg) translateX(-10px); }
+    50%{ transform:rotate(1deg) translateX(10px); }
+    100%{ transform:rotate(-1deg) translateX(-10px); }
+}
+
+.container{
+    padding:40px;
+    color:white;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    font-family: 'Dancing Script', cursive;
+    font-size:48px;
+    text-shadow: 0px 0px 15px rgba(255,255,255,0.6);
+
+}   
+
+.galeria{
+    margin-top:30px;
+}
+
+.galeria img{
+    width:250px;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.carousel{
+    position:relative;
+    max-width:600px;
+    width: 450px;
+    height: 400px;
+    margin:40px auto;
+    display:flex;
+    justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    border-radius:15px;
+}
+
+.slides{
+    position:relative;
+    height:400px;
+    width:100%;
+}
+
+.slide{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:15px;
+    opacity:0;
+    transition:opacity 1.5s ease;
+}
+
+.slide.active{
+    opacity:1;
+}
+.contador{
+    margin-top:40px;
+    color:white;
+    text-shadow: 0px 0px 15px rgba(255,255,255,0.6);
+}
+
+.contador h2{
+    font-size:28px;
+    text-shadow: 0px 0px 15px rgba(255,255,255,0.6);
+}
+
+#tempoJuntos{
+    font-size:30px;
+    font-weight:bold;
+    margin-top:10px;
+    text-shadow: 0px 0px 15px rgba(255,255,255,0.6);
+}
+.mensagem{
+    margin-top:40px;
+    font-size:20px;
+    max-width:900px;
+    margin-left:auto;
+    margin-right:auto;
+    font-family: 'Montserrat', sans-serif;
+    justify-content: justify;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}

@@ -1,0 +1,125 @@
+<!<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>🖤Para a minha Caroline, meu amor</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<div class="varais">
+    <div class="varal"></div>
+    <div class="varal"></div>
+    <div class="varal"></div>
+    <div class="varal"></div>
+    <div class="varal"></div>
+    <div class="varal"></div>
+    <div class="varal"></div>
+    <div class="varal"></div>
+</div>
+<audio id="musica" loop>
+<source src="audios/outroria.mp3" type="audio/mpeg">
+</audio>
+<div class="container">
+
+<h1>Para minha cafezinha 🖤</h1>
+
+<div class="carousel">
+
+<div class="slides">
+
+<img class="slide active" src="fotos/foto1.jpg">
+<img class="slide" src="fotos/foto2.jpg">
+<img class="slide" src="fotos/foto3.jpg">
+<img class="slide" src="fotos/foto4.jpeg">
+<img class="slide" src="fotos/foto5.jpeg">
+<img class="slide" src="fotos/foto6.jpeg">
+<img class="slide" src="fotos/foto7.jpeg">
+<img class="slide" src="fotos/foto8.jpeg">
+<img class="slide" src="fotos/foto9.jpeg">
+<img class="slide" src="fotos/foto10.jpeg">
+
+</div>
+
+</div>
+<div class="contador">
+    <h2>Estamos juntos há</h2>
+    <p id="tempoJuntos"></p>
+</div>
+<p class="mensagem">
+Desde que você entrou na minha vida, eu tenho me apaixonado cada dia mais por ti, em cada momento, em cada lembrança, em cada boa noite que te escrevo, eu só consigo pensar em como sou grato por ti, pelas nossas risadas, pelo nossas experiências que estão só começando, por cada abraço, beijo, eu sou grato por tudo e mais um pouco meu amor. A vida que era cinza sem ti, começou a criar cores que eu jamais pensaria que seriam coloridas, como o azul das roupas que vc sempre utiliza alguma peça no seus looks, o castanho dos seus olhos, ahh e como são lindo seus olhos, eu amo me perder na profundidade dos seus olhos, e ver as ondas que nele habitam me remetem agora a praia, algo que descobri e conheci pela primeira vez junto de ti, o vermelho das suas unhas que me fazem delirar de tão bonitas que ficam quando você as faz... <br><br>
+
+Amar a ti é de longe a escolha mais fácil que faço diariamente, por que seu amor é leve, ele traz consigo paz e tranquilidade, algo que me faz querer ficar proximo de ti em todos os momentos, seja na chuva, no sol, de dia, de noite, presencialmente ou virtualmente, eu só desejo poder estar ao seu lado sentindo sua presença, seu cheiro que se tornou o meu preferido ao mesmo tempo e, de tanta saudade de ti, consigo sentir seu cheiro mesmo quando não estou contigo, sentir o seu toque, o seu abraço quente e aconchegante que se tornou o meu porto seguro e nele somente repousar...e para que tudo isso aconteça, eu quero estar não somente hoje, mas por toda a minha vida ao seu lado, nos momentos felizes e alegres do dia, mas também nos momentos dificieis e tristes que aparecerem pelo nossa caminhada. <br><br>
+
+Eu sempre te digo isso, mas eu vou repetir Caroline, eu te amo muito, muito, muito, eu te amo mil milhões meu amor, você é a melhor coisa que me aconteceu na minha vida e quero ser alguém que te fará feliz, que te roubará milhares de sorrisos, que te fará sentir-se amada e protegida e que poderá ser digno de ser seu namorado, seu amigo e seu parceiro, e por isso eu tenho uma pergunta pra ti....
+</p>
+</div>
+<script>
+
+// tocar música no primeiro clique da página
+window.addEventListener("load", () => {
+
+const musica = document.getElementById("musica");
+
+document.body.addEventListener("click", () => {
+
+musica.play().catch(() => {
+console.log("Autoplay bloqueado pelo navegador");
+});
+
+}, { once: true });
+
+});
+
+
+// -------- CARROSSEL --------
+
+let slideIndex = 0;
+const slides = document.querySelectorAll(".slide");
+
+function trocarSlide(){
+
+slides[slideIndex].classList.remove("active");
+
+slideIndex++;
+
+if(slideIndex >= slides.length){
+slideIndex = 0;
+}
+
+slides[slideIndex].classList.add("active");
+
+}
+setInterval(trocarSlide, 2000);
+
+// -------- CONTADOR --------
+
+function atualizarContador(){
+
+const dataInicio = new Date("2025-11-15T00:00:00");
+const agora = new Date();
+
+const diferenca = agora - dataInicio;
+
+const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+const segundos = Math.floor((diferenca / 1000) % 60);
+
+document.getElementById("tempoJuntos").innerHTML =
+dias + " dias, " +
+horas + " horas, " +
+minutos + " minutos e " +
+segundos + " segundos 🖤";
+
+}
+
+setInterval(atualizarContador, 1000);
+
+atualizarContador();
+
+</script>
+</script>
+</body>
+</html>
